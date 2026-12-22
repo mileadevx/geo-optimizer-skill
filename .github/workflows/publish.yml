@@ -8,7 +8,7 @@ jobs:
   # Job ci: esegue i test prima di qualsiasi pubblicazione
   ci:
     name: Test Python ${{ matrix.python-version }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     strategy:
       fail-fast: false
@@ -34,7 +34,7 @@ jobs:
   build:
     name: Build distribution
     needs: [ci]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
 
     steps:
       - uses: actions/checkout@v7
@@ -59,7 +59,7 @@ jobs:
   publish:
     name: Publish to PyPI
     needs: [ci, build]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment:
       name: pypi
       url: https://pypi.org/p/geo-optimizer-skill
