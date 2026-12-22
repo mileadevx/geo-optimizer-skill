@@ -16,7 +16,7 @@ permissions:
 jobs:
   geo-audit:
     name: GEO Audit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -53,7 +53,7 @@ jobs:
   # SARIF example — visible in GitHub Security tab
   geo-sarif:
     name: GEO Audit (SARIF)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v7
